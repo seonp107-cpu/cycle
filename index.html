@@ -167,9 +167,9 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 .cd2.band i{inset:0;border-radius:0;background:color-mix(in srgb,var(--pa) 32%,light-dark(#f7f6f4,#232220))}
 .cd2.band.bs i{left:3px;border-radius:10px 0 0 10px}.cd2.band.be i{right:3px;border-radius:0 10px 10px 0}
 .cd2.cap i{background:var(--pa)}.cd2.cap{color:var(--pat)}
-.cd2.pred i{background:transparent;border:1.5px dashed var(--pa)}
-.cd2.fert i{background:color-mix(in srgb,var(--pb) 45%,light-dark(#f7f6f4,#232220))}
-.cd2.ov i{background:var(--pb)}
+.cd2.pred i{background:var(--pa)}.cd2.pred{color:var(--pat);font-weight:800}
+.cd2.fert i{border:2px dotted color-mix(in srgb,var(--pa) 75%,var(--pb))}
+.cd2.ov i{border:2px dotted color-mix(in srgb,var(--pa) 75%,var(--pb));background:color-mix(in srgb,var(--pb) 55%,light-dark(#f7f6f4,#232220))}
 .cd2.now i{box-shadow:0 0 0 2px light-dark(#111,#eee)}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font:13px var(--hand);color:light-dark(#555,#aaa)}
 .lg span{display:flex;align-items:center;gap:6px}
@@ -579,12 +579,12 @@ function renderCycle(){
   main.innerHTML=`<div class="cy" id="cy">
     <div class="hero"><b>${big}</b><div><strong>${cap}</strong><span>${subl}</span></div>${tags.length?`<p>${tags.map(x=>`<span class="tag">${x}</span>`).join('')}</p>`:''}</div>
     <div class="cg">${cells}</div>
-    <div class="lg"><span><i style="background:var(--pa)"></i>생리</span><span><i style="border:1.5px dashed var(--pa)"></i>예정 (추정)</span><span><i style="background:color-mix(in srgb,var(--pb) 45%,transparent)"></i>가임기 (추정)</span><span><i style="background:var(--pb)"></i>배란 (추정)</span><span><i style="background:none;display:grid;place-items:center"><u style="width:6px;height:6px;border-radius:50%;background:currentColor;display:block"></u></i>기록 있음</span></div>
+    <div class="lg"><span><i style="background:color-mix(in srgb,var(--pa) 32%,transparent);box-shadow:inset 3px 0 0 var(--pa)"></i>생리 (지난 기록)</span><span><i style="background:var(--pa)"></i>예정 (추정)</span><span><i style="border:2px dotted color-mix(in srgb,var(--pa) 75%,var(--pb))"></i>가임기 (추정)</span><span><i style="border:2px dotted color-mix(in srgb,var(--pa) 75%,var(--pb));background:color-mix(in srgb,var(--pb) 55%,transparent)"></i>배란 (추정)</span><span><i style="background:none;display:grid;place-items:center"><u style="width:6px;height:6px;border-radius:50%;background:currentColor;display:block"></u></i>기록 있음</span></div>
     <section><h4>요약</h4><div class="st3"><div><small>평균 주기</small><b>${st.cl}<small> 일</small></b></div><div><small>평균 기간</small><b>${st.dl}<small> 일</small></b></div><div><small>다음 예정</small><b>${next?next.slice(5).replace('-','/'):'–'}</b></div></div>${reg}</section>
     <section><h4>주기 변화</h4><div class="bars">${cyc.map(c=>`<div class="bar"><small>${c.s.slice(2,7).replace('-','.')}</small><span style="width:${c.len/mx*100}%"></span><em>${c.len}</em></div>`).join('')||'<p class="note">기록이 2개 이상이면 보여요</p>'}</div></section>
     <section><h4>기간 변화</h4><div class="bars">${durs.map(x=>`<div class="bar alt"><small>${x.s.slice(2,7).replace('-','.')}</small><span style="width:${(dd(x.s,x.e)+1)/mxd*100}%"></span><em>${dd(x.s,x.e)+1}</em></div>`).join('')||'<p class="note">기록이 있으면 보여요</p>'}</div></section>
     <section><h4>지난 기록</h4><table class="hist"><thead><tr><th>시작</th><th>종료</th><th>기간</th><th>주기</th></tr></thead><tbody>${shown.join('')}</tbody></table>${rows.length>8?`<button class="more" data-a="hist">${histAll?'접기':`전체 ${rows.length}개 보기`}</button>`:''}</section>
-    <section><h4>색 조합</h4><div class="pals">${PALS.map((p,i)=>`<button data-pal="${i}" aria-pressed="${db.pc.pal===i}" style="background:${db.pc.sw?p[0]:p[1]}" aria-label="색 조합 ${i+1}"><i style="background:${db.pc.sw?p[1]:p[0]}"></i></button>`).join('')}<button class="sw" data-a="palsw">⇄<br>색 바꾸기</button></div><p class="note" style="margin-top:8px">동그라미 색 = 생리, 바깥 색 = 가임기·배란</p></section>
+    <section><h4>색 조합</h4><div class="pals">${PALS.map((p,i)=>`<button data-pal="${i}" aria-pressed="${db.pc.pal===i}" style="background:${db.pc.sw?p[0]:p[1]}" aria-label="색 조합 ${i+1}"><i style="background:${db.pc.sw?p[1]:p[0]}"></i></button>`).join('')}<button class="sw" data-a="palsw">⇄<br>색 바꾸기</button></div><p class="note" style="margin-top:8px">동그라미 색 = 생리·예정일, 바깥 색 = 배란일</p></section>
     <section class="io"><h4>기록 가져오기 · 백업</h4><textarea id="ioT" placeholder="26.11.24~26.11.29 처럼 한 줄에 하나씩 붙여 넣으세요" aria-label="기록 붙여넣기"></textarea><div class="btns" style="margin-top:8px"><button data-a="ioin">가져오기</button><button data-a="ioout">내 기록 복사</button></div><p class="note" style="margin-top:8px">기록은 이 폰에만 저장돼요. 다른 폰으로 옮길 땐 "내 기록 복사"로 백업하세요.</p></section>
     <p class="note">예정일은 최근 6번 주기의 가운데 값으로 계산해요. 배란일은 다음 생리 약 14일 전, 가임기는 그 5일 전부터 배란일까지 6일로 추정해요. 달력 계산은 실제 배란과 다를 수 있으니 피임 방법으로 쓰지 마세요.</p>
   </div>`;
