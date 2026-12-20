@@ -25,7 +25,7 @@ i{font-style:normal}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-@font-face{font-family:"SSRONET Handwritten";src:url("ssronet-handwritten.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"SSRONET Handwritten";src:url("ssronet-handwritten.woff2") format("woff2"),url("/calendar/ssronet-handwritten.woff2") format("woff2");font-display:swap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -148,18 +148,21 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 .vg .ap{aspect-ratio:3/4;border:1.5px dashed var(--mute);border-radius:6px;color:var(--mute);font-weight:700;font-size:17px}
 </style>
 <style>
-:root{--pa:#2b2b2b;--pb:#cfc8c1;--pat:#fff}
-.cy{flex:1;overflow-y:auto;background:light-dark(#ebe8e6,#161514);padding:18px 16px 30px;display:flex;flex-direction:column;gap:18px;font-family:"Archivo",system-ui,sans-serif}
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:4px 14px}
-.hero b{font:800 clamp(72px,24vw,112px)/.82 "Archivo",system-ui,sans-serif;letter-spacing:-4px}
+:root{--pa:#2b2b2b;--pb:#cfc8c1;--pat:#fff;--cbg:light-dark(color-mix(in srgb,var(--pb) 32%,#f6f4f1),color-mix(in srgb,var(--pb) 16%,#161514))}
+body{background:var(--cbg)}
+.cy{flex:1;overflow-y:auto;background:var(--cbg);padding:18px 16px 30px;display:flex;flex-direction:column;gap:18px;font-family:var(--hand)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 14px}
+.hero b{grid-column:2;grid-row:1;text-align:right}
+.hero div{grid-column:1;grid-row:1}
+.hero b{font:800 clamp(56px,17vw,92px)/.9 "Archivo",system-ui,sans-serif;letter-spacing:-3px;white-space:nowrap}
 .hero div{padding-bottom:4px}
-.hero strong{display:block;font:800 22px/1.1 "Archivo",var(--hand);letter-spacing:-.3px}
+.hero strong{display:block;font:800 22px/1.1 var(--hand);letter-spacing:-.3px}
 .hero span{display:block;font-size:15px;color:light-dark(#777,#999);margin-top:4px;font-family:var(--hand)}
 .hero p{grid-column:1/-1;margin:6px 0 0;font:15px var(--hand);display:flex;gap:6px;flex-wrap:wrap}
 .tag{padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--pb) 55%,transparent);font-size:14px}
 .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 0}
-.cg .wd{font:500 11px "Archivo";text-align:center;color:light-dark(#888,#888);padding-bottom:2px}
-.cd2{position:relative;height:clamp(54px,15vw,70px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;font:500 16px "Archivo"}
+.cg .wd{font:500 11px var(--hand);text-align:center;color:light-dark(#888,#888);padding-bottom:2px}
+.cd2{position:relative;height:clamp(54px,15vw,70px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;font:500 16px var(--hand)}
 .cd2 i{position:absolute;inset:0 3px;border-radius:10px;background:light-dark(#f7f6f4,#232220);z-index:0}
 .cd2 em,.cd2 u{position:relative;z-index:1;font-style:normal;text-decoration:none}
 .cd2 u{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
@@ -174,18 +177,23 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font:13px var(--hand);color:light-dark(#555,#aaa)}
 .lg span{display:flex;align-items:center;gap:6px}
 .lg i{width:16px;height:16px;border-radius:5px;display:inline-block}
-.cy h4{margin:0 0 8px;font:800 15px "Archivo",var(--hand)}
+.cy h4{margin:0 0 8px;font:800 15px var(--hand)}
 .cy section{background:light-dark(#f7f6f4,#1f1e1c);border-radius:16px;padding:14px}
 .st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:left}
 .st3 small{display:block;font:13px var(--hand);color:light-dark(#777,#999)}
-.st3 b{font:800 26px/1.1 "Archivo"}.st3 b small{display:inline;font:500 13px var(--hand)}
+.st3 b{font:800 26px/1.1 var(--hand)}.st3 b small{display:inline;font:500 13px var(--hand)}
 .warn2{margin:10px 0 0;font:14px/1.45 var(--hand);color:light-dark(#8a5a2b,#e3b27a)}
+.cs{margin:0 0 6px;font:13px var(--hand);color:light-dark(#888,#999)}.cs b{display:block;font:800 26px/1.2 var(--hand);color:light-dark(#222,#eee)}.cs b small{font:15px var(--hand);color:light-dark(#888,#999)}
+.lc{display:block;width:100%;height:230px;overflow:visible}
+.lc text{font-family:var(--hand);fill:light-dark(#8a8a8a,#9a9a9a);font-size:12px}
+.lc .v{fill:var(--pa);font-size:12px}
+.lk{margin:4px 0 0;text-align:center;font:13px var(--hand);color:light-dark(#777,#999);display:flex;justify-content:center;align-items:center;gap:6px}.lk i{width:16px;height:2.5px;border-radius:2px;background:color-mix(in srgb,var(--pa) 45%,transparent)}
 .bars{display:flex;flex-direction:column;gap:5px}
-.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 26px;align-items:center;gap:8px;font:12px "Archivo"}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 26px;align-items:center;gap:8px;font:12px var(--hand)}
 .bar span{height:12px;border-radius:6px;background:var(--pa)}
 .bar.alt span{background:var(--pb)}
 .bar em{font-style:normal;text-align:right}
-.hist{width:100%;border-collapse:collapse;font:14px "Archivo"}
+.hist{width:100%;border-collapse:collapse;font:14px var(--hand)}
 .hist th{font:13px var(--hand);color:light-dark(#888,#999);text-align:center;padding:4px 0}
 .hist td{text-align:center;padding:9px 0;border-top:1px solid light-dark(#e6e3e0,#2c2b29)}
 .more{width:100%;margin-top:8px;height:40px;border-radius:12px;border:1.5px solid light-dark(#ddd,#333);font:14px var(--hand)}
@@ -210,13 +218,21 @@ main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative
 </style>
 <style>
 nav.tabs{display:none!important}
-.cy{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
-header{background:light-dark(#ebe8e6,#161514);border-bottom:0}
-#big{font-family:"Archivo",system-ui,sans-serif;font-weight:800;transform:none;letter-spacing:-1px}
+.cy [data-sec]{display:none}
+.cy[data-t=cal] [data-sec=cal]{display:revert}.cy[data-t=cal] .cg[data-sec]{display:grid}.cy[data-t=cal] .hero[data-sec]{display:grid}.cy[data-t=cal] .lg[data-sec]{display:flex}
+.cy[data-t=sum] [data-sec=sum],.cy[data-t=chart] [data-sec=chart],.cy[data-t=set] [data-sec=set]{display:block}
+nav.ctabs{display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--cbg);border-top:1.5px solid light-dark(#dcd8d4,#2c2b29)}
+.ctabs button{flex:1;height:44px;border-radius:22px;font:700 16px var(--hand)}
+.ctabs button[aria-current=true]{background:light-dark(#fff,#2a2927)}
+header .nav.hid{visibility:hidden}
+.cy{padding-bottom:24px}
+header{background:var(--cbg);border-bottom:0}
+#big{font-family:var(--hand);font-weight:800;transform:none;letter-spacing:-1px}
 nav.tabs{display:flex;align-items:center;justify-content:space-around;gap:4px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-top:1.5px solid var(--line)}
 .tabs button{flex:1;height:44px;border-radius:22px;font-size:calc(15px * var(--fz,1));font-weight:700}
 .tabs button[aria-current=true]{background:var(--pill)}
 </style>
+<nav class="ctabs"><button data-ct="cal">달력</button><button data-ct="sum">요약</button><button data-ct="chart">그래프</button><button data-ct="set">설정</button></nav>
 <nav class="tabs">
   <button data-v="month">Month</button><button data-v="week">Week</button><button data-v="day">Day</button><button data-v="year">Year</button><button data-v="vision">Vision</button><button data-v="cycle">Cycle</button>
 </nav>
@@ -282,7 +298,7 @@ nav.tabs{display:flex;align-items:center;justify-content:space-around;gap:4px;pa
 #pv .row{display:flex;justify-content:space-between;padding:12px 16px}
 #pv button{height:44px;padding:0 16px;border-radius:12px;background:#222;color:#fff;font-weight:700}
 #pv button.warn{background:#ff5a4e}
-#toast{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--inv);padding:9px 16px;border-radius:20px;font-size:16px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:12}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--inv);padding:9px 16px;border-radius:20px;font-size:16px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:12}
 #toast.on{opacity:1}
 </style>
 <div id="ov" hidden>
@@ -419,7 +435,7 @@ function header(){
   if(view==='day'){big.textContent=`${cur.getMonth()+1}.${pad(cur.getDate())}`;sub.textContent=`(${WD[cur.getDay()]})`}
   else if(view==='year'){big.textContent=cur.getFullYear();sub.textContent=''}
   else if(view==='vision'){big.textContent='VISION';sub.textContent=vy}
-  else if(view==='cycle'){big.textContent=MON[cm.getMonth()];sub.textContent=cm.getFullYear()}
+  else if(view==='cycle'){const T={sum:'SUMMARY',chart:'CHART',set:'SETTING'};big.textContent=T[ctab]||MON[cm.getMonth()];sub.textContent=T[ctab]?'':cm.getFullYear();document.querySelector('header .nav').classList.toggle('hid',ctab!=='cal');document.querySelectorAll('.ctabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.ct===ctab))}
   else{big.textContent=MON[cur.getMonth()];sub.textContent=cur.getFullYear()}
   fitTitle();
 }
@@ -511,12 +527,15 @@ main.addEventListener('focusout',()=>{if(view==='vision'){clearTimeout(save.h);s
    - ovulation is about 14 days before the next period (luteal phase is fairly stable)
    - fertile window = the 5 days before ovulation + ovulation day (6 days)
    These are guesses, never birth control. */
-let cm=new Date(today().getFullYear(),today().getMonth(),1),histAll=false;
+let cm=new Date(today().getFullYear(),today().getMonth(),1),histAll=false,ctab='cal';
+try{const v=localStorage.getItem('mycycle.v1.tab');if(['cal','sum','chart','set'].includes(v))ctab=v}catch(e){}
 const PALS=[['#2b2b2b','#cfc8c1'],['#D1E58D','#E07847'],['#636569','#95AA89'],['#D95542','#82B5B7'],['#BBC7DC','#F5D1C9'],['#6E6151','#E2CDB0'],['#D5C892','#C294AF']];
 const dd=(a,b)=>Math.round((fromKey(b)-fromKey(a))/864e5);
 const addK=(k,n)=>key(addD(fromKey(k),n));
 const lum=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)/255};
-function applyPal(){const p=PALS[db.pc.pal]||PALS[0];const [a,b]=db.pc.sw?[p[1],p[0]]:p;const r=document.documentElement.style;r.setProperty('--pa',a);r.setProperty('--pb',b);r.setProperty('--pat',lum(a)>.6?'#111':'#fff')}
+function applyPal(){const p=PALS[db.pc.pal]||PALS[0];const [a,b]=db.pc.sw?[p[1],p[0]]:p;const r=document.documentElement.style;r.setProperty('--pa',a);r.setProperty('--pb',b);r.setProperty('--pat',lum(a)>.6?'#111':'#fff');
+  const mix=(h,w,t)=>{const x=parseInt(h.slice(1),16),y=parseInt(w.slice(1),16),c=sh=>Math.round(((x>>sh)&255)*t+((y>>sh)&255)*(1-t));return '#'+[16,8,0].map(sh=>c(sh).toString(16).padStart(2,'0')).join('')};
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',mix(b,'#f6f4f1',.32))}
 const periods=()=>(db.pd||[]).slice().sort((a,b)=>a.s<b.s?-1:1);
 const median=a=>{if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
 function cyStats(){
@@ -557,9 +576,9 @@ function renderCycle(){
   let big='',cap='',subl='',tags=[];
   const curP=st.last&&t>=st.last.s&&t<=endOf(st.last,st.dl)?st.last:null;
   if(!st.last){big='—';cap='기록이 아직 없어요';subl='달력에서 날짜를 눌러 생리 시작을 표시하거나 아래에서 기록을 가져오세요'}
-  else if(curP){big=dd(curP.s,t)+1;cap='생리 '+big+'일째';subl=curP.e?`${KMD(curP.e)}까지`:'끝나는 날 달력에서 표시해 주세요'}
-  else{const n=dd(t,next);if(n>0){big=n;cap='다음 생리까지';subl=`${KMD(next)} 예정 (추정)`}else if(n===0){big='0';cap='오늘 생리 예정일';subl='추정이에요'}else{big=-n;cap='예정일이 지났어요';subl=`${KMD(next)} 예정이었어요 · ${-n}일 지남`}}
-  if(m[t]&&m[t].fert)tags.push('가임기 (추정)');if(m[t]&&m[t].ov)tags.push('배란 예정일 (추정)');
+  else if(curP){const nd=dd(curP.s,t)+1;big=nd+'일째';cap='생리 중';subl=curP.e?`${KMD(curP.e)}까지`:'끝나는 날 달력에서 표시해 주세요'}
+  else{const n=dd(t,next);if(n>0){big='D-'+n;cap='다음 생리까지';subl=`${KMD(next)} 예정`}else if(n===0){big='D-DAY';cap='오늘 생리 예정일';subl=''}else{big='D+'+(-n);cap='예정일이 지났어요';subl=`${KMD(next)} 예정이었어요 · ${-n}일 지남`}}
+  if(m[t]&&m[t].fert)tags.push('가임기');if(m[t]&&m[t].ov)tags.push('배란 예정일');
   const y=cm.getFullYear(),mo=cm.getMonth(),first=new Date(y,mo,1),lead=(first.getDay()+6)%7,dim=new Date(y,mo+1,0).getDate();
   let cells=['M','T','W','T','F','S','S'].map(w=>`<div class="wd">${w}</div>`).join('');
   for(let i=0;i<lead;i++)cells+=`<div class="cd2 x"></div>`;
@@ -576,19 +595,48 @@ function renderCycle(){
     return `<tr><td>${fmt(x.s)}</td><td>${x.e?fmt(x.e):'–'}</td><td>${x.e?dd(x.s,x.e)+1:'–'}</td><td>${nx?dd(x.s,nx.s):'–'}</td></tr>`});
   const shown=histAll?rows:rows.slice(0,8);
   const reg=st.yrN>=3&&st.odd>=2?`<p class="warn2">최근 1년 주기 중 ${st.odd}번이 26~32일 범위를 벗어났어요. 이렇게 주기가 들쭉날쭉하면 달력 계산으로 정한 예정일과 가임기가 실제와 많이 다를 수 있어요.</p>`:'';
-  main.innerHTML=`<div class="cy" id="cy">
-    <div class="hero"><b>${big}</b><div><strong>${cap}</strong><span>${subl}</span></div>${tags.length?`<p>${tags.map(x=>`<span class="tag">${x}</span>`).join('')}</p>`:''}</div>
-    <div class="cg">${cells}</div>
-    <div class="lg"><span><i style="background:color-mix(in srgb,var(--pa) 32%,transparent);box-shadow:inset 3px 0 0 var(--pa)"></i>생리 (지난 기록)</span><span><i style="background:var(--pa)"></i>예정 (추정)</span><span><i style="border:2px dotted color-mix(in srgb,var(--pa) 75%,var(--pb))"></i>가임기 (추정)</span><span><i style="border:2px dotted color-mix(in srgb,var(--pa) 75%,var(--pb));background:color-mix(in srgb,var(--pb) 55%,transparent)"></i>배란 (추정)</span><span><i style="background:none;display:grid;place-items:center"><u style="width:6px;height:6px;border-radius:50%;background:currentColor;display:block"></u></i>기록 있음</span></div>
-    <section><h4>요약</h4><div class="st3"><div><small>평균 주기</small><b>${st.cl}<small> 일</small></b></div><div><small>평균 기간</small><b>${st.dl}<small> 일</small></b></div><div><small>다음 예정</small><b>${next?next.slice(5).replace('-','/'):'–'}</b></div></div>${reg}</section>
-    <section><h4>주기 변화</h4><div class="bars">${cyc.map(c=>`<div class="bar"><small>${c.s.slice(2,7).replace('-','.')}</small><span style="width:${c.len/mx*100}%"></span><em>${c.len}</em></div>`).join('')||'<p class="note">기록이 2개 이상이면 보여요</p>'}</div></section>
-    <section><h4>기간 변화</h4><div class="bars">${durs.map(x=>`<div class="bar alt"><small>${x.s.slice(2,7).replace('-','.')}</small><span style="width:${(dd(x.s,x.e)+1)/mxd*100}%"></span><em>${dd(x.s,x.e)+1}</em></div>`).join('')||'<p class="note">기록이 있으면 보여요</p>'}</div></section>
-    <section><h4>지난 기록</h4><table class="hist"><thead><tr><th>시작</th><th>종료</th><th>기간</th><th>주기</th></tr></thead><tbody>${shown.join('')}</tbody></table>${rows.length>8?`<button class="more" data-a="hist">${histAll?'접기':`전체 ${rows.length}개 보기`}</button>`:''}</section>
-    <section><h4>색 조합</h4><div class="pals">${PALS.map((p,i)=>`<button data-pal="${i}" aria-pressed="${db.pc.pal===i}" style="background:${db.pc.sw?p[0]:p[1]}" aria-label="색 조합 ${i+1}"><i style="background:${db.pc.sw?p[1]:p[0]}"></i></button>`).join('')}<button class="sw" data-a="palsw">⇄<br>색 바꾸기</button></div><p class="note" style="margin-top:8px">동그라미 색 = 생리·예정일, 바깥 색 = 배란일</p></section>
-    <section class="io"><h4>기록 가져오기 · 백업</h4><textarea id="ioT" placeholder="26.11.24~26.11.29 처럼 한 줄에 하나씩 붙여 넣으세요" aria-label="기록 붙여넣기"></textarea><div class="btns" style="margin-top:8px"><button data-a="ioin">가져오기</button><button data-a="ioout">내 기록 복사</button></div><p class="note" style="margin-top:8px">기록은 이 폰에만 저장돼요. 다른 폰으로 옮길 땐 "내 기록 복사"로 백업하세요.</p></section>
-    <p class="note">예정일은 최근 6번 주기의 가운데 값으로 계산해요. 배란일은 다음 생리 약 14일 전, 가임기는 그 5일 전부터 배란일까지 6일로 추정해요. 달력 계산은 실제 배란과 다를 수 있으니 피임 방법으로 쓰지 마세요.</p>
+  main.innerHTML=`<div class="cy" id="cy" data-t="${ctab}">
+    <div class="hero" data-sec="cal"><b>${big}</b><div><strong>${cap}</strong><span>${subl}</span></div>${tags.length?`<p>${tags.map(x=>`<span class="tag">${x}</span>`).join('')}</p>`:''}</div>
+    <div class="cg" data-sec="cal">${cells}</div>
+    <div class="lg" data-sec="cal"><span><i style="background:color-mix(in srgb,var(--pa) 32%,transparent);box-shadow:inset 3px 0 0 var(--pa)"></i>생리 (지난 기록)</span><span><i style="background:var(--pa)"></i>예정</span><span><i style="border:2px dotted color-mix(in srgb,var(--pa) 75%,var(--pb))"></i>가임기</span><span><i style="border:2px dotted color-mix(in srgb,var(--pa) 75%,var(--pb));background:color-mix(in srgb,var(--pb) 55%,transparent)"></i>배란</span><span><i style="background:none;display:grid;place-items:center"><u style="width:6px;height:6px;border-radius:50%;background:currentColor;display:block"></u></i>기록 있음</span></div>
+    <section data-sec="sum"><h4>요약</h4><div class="st3"><div><small>평균 주기</small><b>${st.cl}<small> 일</small></b></div><div><small>평균 기간</small><b>${st.dl}<small> 일</small></b></div><div><small>다음 예정</small><b>${next?next.slice(5).replace('-','/'):'–'}</b></div></div>${reg}</section>
+    <section data-sec="chart"><h4>기간 변화</h4><p class="cs" id="csD"></p><svg class="lc" id="lcD" role="img" aria-label="생리 기간 변화 그래프"></svg><p class="lk"><i></i>평균 기간</p></section>
+    <section data-sec="chart"><h4>주기 변화</h4><p class="cs" id="csC"></p><svg class="lc" id="lcC" role="img" aria-label="생리 주기 변화 그래프"></svg><p class="lk"><i></i>평균 주기</p></section>
+    <section data-sec="sum"><h4>지난 기록</h4><table class="hist"><thead><tr><th>시작</th><th>종료</th><th>기간</th><th>주기</th></tr></thead><tbody>${shown.join('')}</tbody></table>${rows.length>8?`<button class="more" data-a="hist">${histAll?'접기':`전체 ${rows.length}개 보기`}</button>`:''}</section>
+    <section data-sec="set"><h4>색 조합</h4><div class="pals">${PALS.map((p,i)=>`<button data-pal="${i}" aria-pressed="${db.pc.pal===i}" style="background:${db.pc.sw?p[0]:p[1]}" aria-label="색 조합 ${i+1}"><i style="background:${db.pc.sw?p[1]:p[0]}"></i></button>`).join('')}<button class="sw" data-a="palsw">⇄<br>색 바꾸기</button></div><p class="note" style="margin-top:8px">동그라미 색 = 생리·예정일, 바깥 색 = 배란일</p></section>
+    <section class="io" data-sec="set"><h4>기록 가져오기 · 백업</h4><textarea id="ioT" placeholder="26.11.24~26.11.29 처럼 한 줄에 하나씩 붙여 넣으세요" aria-label="기록 붙여넣기"></textarea><div class="btns" style="margin-top:8px"><button data-a="ioin">가져오기</button><button data-a="ioout">내 기록 복사</button></div><p class="note" style="margin-top:8px">기록은 이 폰에만 저장돼요. 다른 폰으로 옮길 땐 "내 기록 복사"로 백업하세요.</p></section>
+    <p class="note" id="cyEnd" hidden>예정일은 최근 6번 주기의 가운데 값으로 계산해요. 배란일은 다음 생리 약 14일 전, 가임기는 그 5일 전부터 배란일까지 6일로 추정해요. 달력 계산은 실제 배란과 다를 수 있으니 피임 방법으로 쓰지 마세요.</p>
   </div>`;
 }
+/* line charts like the old app: last 8 records, point labels, average line, start/end dates under each point */
+function lineChart(svg,pts,label){
+  if(!svg)return;const W=svg.clientWidth||320,H=230,L=30,Rp=14,T=18,B=46;
+  if(pts.length<2){svg.innerHTML=`<text x="${L}" y="40">기록이 2개 이상이면 보여요</text>`;return}
+  const ys=pts.map(p=>p.v),avg=ys.reduce((a,b)=>a+b,0)/ys.length;
+  let lo=Math.min(...ys,avg),hi=Math.max(...ys,avg);const pad=Math.max(2,Math.ceil((hi-lo)*.25));lo=Math.max(0,Math.floor(lo-pad));hi=Math.ceil(hi+pad);
+  const step=Math.max(1,Math.ceil((hi-lo)/4));hi=lo+step*4;
+  const X=i=>L+(W-L-Rp)*(pts.length===1?.5:i/(pts.length-1)),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  let g='';for(let k=0;k<=4;k++){const v=lo+step*k,y=Y(v);g+=`<line x1="${L}" x2="${W-Rp+6}" y1="${y}" y2="${y}" style="stroke:light-dark(${k?'#ece9e6':'#9a9590'},${k?'#2c2b29':'#666'});stroke-width:${k?1:1.5}"/><text x="${L-8}" y="${y+4}" text-anchor="end">${v}</text>`}
+  const path=pts.map((p,i)=>`${i?'L':'M'}${X(i)},${Y(p.v)}`).join('');
+  const dots=pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="5" style="fill:var(--pa)"/><text class="v" x="${X(i)}" y="${Y(p.v)-10}" text-anchor="middle">${p.v}</text><text x="${X(i)}" y="${H-B+20}" text-anchor="middle">${p.a}</text><text x="${X(i)}" y="${H-B+36}" text-anchor="middle">${p.b}</text>`).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=g+`<line x1="${L}" x2="${W-Rp+6}" y1="${Y(avg)}" y2="${Y(avg)}" style="stroke:color-mix(in srgb,var(--pa) 45%,transparent);stroke-width:2.5"/><path d="${path}" style="fill:none;stroke:var(--pa);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>`+dots;
+  return avg;
+}
+const md=k=>{const d=fromKey(k);return `${d.getMonth()+1}/${d.getDate()}`};
+const ymd=k=>{const d=fromKey(k);return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}`};
+function drawCharts(){
+  const st=cyStats();
+  const durP=st.p.filter(x=>x.e).slice(-8).map(x=>({v:dd(x.s,x.e)+1,a:md(x.s),b:md(x.e)}));
+  const nxt=c=>st.p[st.p.findIndex(x=>x.s===c.s)+1];
+  const cycP=st.cyc.slice(-8).map(c=>{const p=nxt(c);return {v:c.len,a:md(p.s),b:md(endOf(p,st.dl))}});
+  const fmtAvg=a=>Math.round(a*10)/10;
+  const dA=lineChart($('#lcD'),durP),cA=lineChart($('#lcC'),cycP);
+  const durs=st.p.filter(x=>x.e).slice(-8),cyc=st.cyc.slice(-8);
+  if($('#csD'))$('#csD').innerHTML=durs.length>1?`${ymd(durs[0].s)} ~ ${md(durs[durs.length-1].e).replace('/','. ')} 평균<b>${fmtAvg(dA)}<small> 일</small></b>`:'';
+  if($('#csC'))$('#csC').innerHTML=cyc.length>1?`${ymd(nxt(cyc[0]).s)} ~ ${md(endOf(nxt(cyc[cyc.length-1]),st.dl)).replace('/','. ')} 평균<b>${Math.round(cA)}<small> 일</small></b>`:'';
+}
+const chartRO=new ResizeObserver(()=>{if(view==='cycle')drawCharts()});
 function cyPanel(k){
   shKey=k;const st=cyStats(),t=key(today()),inP=st.p.find(x=>k>=x.s&&k<=endOf(x,st.dl));
   const open=st.p.slice().reverse().find(x=>x.s<k&&dd(x.s,k)<=14&&!(x.e&&x.e>=k));
@@ -623,6 +671,7 @@ function render(){
   buildSpans();header();
   applyPal();
   ({month:renderMonth,week:renderWeek,day:renderDay,year:renderYear,vision:renderVision,cycle:renderCycle})[view]();
+  if(view==='cycle'){drawCharts();const c=$('#lcC');if(c)chartRO.observe(c)}
   slide='';
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
 }
@@ -719,6 +768,8 @@ document.addEventListener('click',e=>{
       db.tpl.ev.forEach(x=>{if(!list.some(y=>y.t===x.t))list.push({id:uid(),t:x.t,c:x.c,ic:x.ic||0,done:false})});
       if(!list.length)delete db.ev[k];db.tb[k]={...db.tpl.tb};save();render();toast('템플릿을 적용했어요')}
     return}
+  const ctEl=e.target.closest('[data-ct]');
+  if(ctEl){ctab=ctEl.dataset.ct;try{localStorage.setItem('mycycle.v1.tab',ctab)}catch(_){}render();if($('#cy'))$('#cy').scrollTop=0;return}
   const cyEl=e.target.closest('[data-cy]');
   if(cyEl){cyPanel(cyEl.dataset.cy);return}
   const palEl=e.target.closest('[data-pal]');
@@ -763,11 +814,11 @@ addEventListener('pointerup',endPaint);addEventListener('pointercancel',endPaint
 
 /* swipe month/day */
 let sx=null,sy=0;
-main.addEventListener('touchstart',e=>{if(view==='month'||view==='day'||(view==='cycle'&&e.target.closest('.cg'))){if(e.target.closest('#tb'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+main.addEventListener('touchstart',e=>{if(view==='month'||view==='day'||(view==='cycle'&&ctab==='cal'&&e.target.closest('.cg'))){if(e.target.closest('#tb'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
 main.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
 
 setInterval(()=>{if(view==='day'){const r=$('#rem');if(r)r.textContent=remText()}},30000);
-applyFont(fontIdx);
+applyFont(1);
 render();
 loadPics();
 }
